@@ -105,8 +105,14 @@ def get_hotspot_data(image_id, hotspot_id):
     with open(os.path.join(HOTSPOTS_FOLDER, f"{image_id}.json"), 'r') as file:
         data = json.load(file)
         hotspots = data['hotspots']
-        hotspot = [hotspot for hotspot in hotspots if hotspot['id'] == hotspot_id][0]
+        print(type(hotspot_id))
+        hotspot = [hotspot for hotspot in hotspots if str(hotspot['id']) == hotspot_id]
+        print(hotspot)
 
+        if len(hotspot) == 0:
+            return "OK", 500
+
+        hotspot = hotspot[0]
         print(hotspot)
 
         hotspot_details = {
@@ -118,7 +124,6 @@ def get_hotspot_data(image_id, hotspot_id):
         hotspot_parts = []
 
         for id in hotspot['parts']:
-            print(id)
             for data in csv_parts:
                 if data['Diagram ID'] == image_id  and data['Part Number'] == id:
                     hotspot_parts.append({

@@ -1,1 +1,4 @@
 flask_app/src/utils/parts_data.csv
+watermark-removal/trimmed_images
+venv/
+.vscode/
